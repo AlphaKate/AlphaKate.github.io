@@ -1,5 +1,5 @@
 import type { RefObject } from 'react';
-import { Grip, LayoutGrid, List, Moon, Search, Sun, X } from 'lucide-react';
+import { Accessibility, Grip, LayoutGrid, List, Moon, Search, Sun, X } from 'lucide-react';
 import { formatHubVersion } from '../constants/version';
 import type { ThemeMode, ViewMode } from '../types/catalog';
 
@@ -15,6 +15,7 @@ interface TopBarProps {
   onToggleLauncher: () => void;
   launcherButtonRef: RefObject<HTMLButtonElement>;
   onOpenVersionModal: () => void;
+  onOpenAccessibility: () => void;
 }
 
 function HubBrandMark() {
@@ -50,6 +51,7 @@ export function TopBar({
   onToggleLauncher,
   launcherButtonRef,
   onOpenVersionModal,
+  onOpenAccessibility,
 }: TopBarProps) {
   return (
     <header className="sticky top-0 z-30 border-b border-[#e0e3e7]/80 dark:border-[#2e3033] bg-[#f8fafd]/95 dark:bg-[#131314]/95 backdrop-blur-md">
@@ -158,6 +160,17 @@ export function TopBar({
             }`}
           >
             <Grip className="h-5 w-5" />
+          </button>
+
+          {/* Accessibility Controls & Statement */}
+          <button
+            type="button"
+            onClick={onOpenAccessibility}
+            aria-label="הצהרת נגישות והתאמות תצוגה"
+            title="נגישות"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full text-[#444746] hover:bg-[#e9eef6] dark:text-[#c4c7c5] dark:hover:bg-[#282a2c] transition-colors"
+          >
+            <Accessibility className="h-[18px] w-[18px]" aria-hidden="true" />
           </button>
 
           {/* Theme Toggle */}

@@ -11,4 +11,77 @@
   * {
     -webkit-tap-highlight-color: transparent;
   }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid #1a73e8;
+    outline-offset: 2px;
+  }
+
+  html.dark a:focus-visible,
+  html.dark button:focus-visible,
+  html.dark input:focus-visible,
+  html.dark select:focus-visible,
+  html.dark [tabindex]:focus-visible {
+    outline-color: #a8c7fa;
+  }
+}
+
+/* High Contrast Accessibility Mode */
+html[data-high-contrast='true'] body {
+  background-color: #ffffff;
+  color: #000000;
+}
+
+html.dark[data-high-contrast='true'] body {
+  background-color: #000000;
+  color: #ffffff;
+}
+
+html[data-high-contrast='true'] header,
+html[data-high-contrast='true'] footer,
+html[data-high-contrast='true'] article,
+html[data-high-contrast='true'] [role='dialog'] {
+  border-color: #1f1f1f !important;
+}
+
+html.dark[data-high-contrast='true'] header,
+html.dark[data-high-contrast='true'] footer,
+html.dark[data-high-contrast='true'] article,
+html.dark[data-high-contrast='true'] [role='dialog'] {
+  border-color: #e3e3e3 !important;
+}
+
+html[data-high-contrast='true'] a:focus-visible,
+html[data-high-contrast='true'] button:focus-visible,
+html[data-high-contrast='true'] input:focus-visible,
+html[data-high-contrast='true'] select:focus-visible {
+  outline: 3px solid currentColor;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Accessibility Mode */
+html[data-reduced-motion='true'],
+html[data-reduced-motion='true'] *,
+html[data-reduced-motion='true'] *::before,
+html[data-reduced-motion='true'] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+  scroll-behavior: auto !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html,
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
 }

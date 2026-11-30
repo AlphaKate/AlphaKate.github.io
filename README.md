@@ -89,3 +89,12 @@ npm run version:bump -- major   # 1.0.0 -> 2.0.0
 1. מריץ את כל הבדיקות (`npm test`) — כולל אימות הסכמה של `public/apps.json` וסנכרון הגרסה.
 2. בונה את האתר (`npm run build`).
 3. מפרסם את `./dist` ל-GitHub Pages.
+
+---
+
+## נגישות, פרטיות, אבטחה וקוד פתוח
+
+- [הצהרת נגישות (תקן ישראלי 5568 / WCAG 2.1 AA)](ACCESSIBILITY.md)
+- [מדיניות פרטיות](PRIVACY.md)
+- [מדיניות אבטחה](SECURITY.md)
+- [רישיון קוד פתוח (MIT)](LICENSE)

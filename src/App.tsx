@@ -4,9 +4,11 @@ import { AppGridView } from './components/AppGridView';
 import { AppListView } from './components/AppListView';
 import { EmptyState } from './components/EmptyState';
 import { FilterBar } from './components/FilterBar';
+import { LegalComplianceModal } from './components/LegalComplianceModal';
 import { QuickLauncherPopover } from './components/QuickLauncherPopover';
 import { TopBar } from './components/TopBar';
 import { VersionModal } from './components/VersionModal';
+import type { LegalTab } from './constants/legal';
 import { formatHubVersion } from './constants/version';
 import { useCatalog } from './hooks/useCatalog';
 import { usePreferences } from './hooks/usePreferences';
@@ -15,7 +17,10 @@ import { filterAndSortApps, getHostCounts } from './utils/catalogQuery';
 
 function LoadingSkeleton() {
   return (
-    <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4" aria-label="טוען אפליקציות...">
+    <div
+      className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4"
+      aria-label="טוען אפליקציות..."
+    >
       {[0, 1, 2, 3].map((idx) => (
         <div
           key={idx}
@@ -47,12 +52,18 @@ export function App() {
     toggleTheme,
     setSortBy,
     toggleFavorite,
+    setFontScale,
+    toggleHighContrast,
+    toggleReducedMotion,
+    resetAllPreferences,
   } = usePreferences();
 
   const [search, setSearch] = useState('');
   const [hostFilter, setHostFilter] = useState<string>('all');
   const [launcherOpen, setLauncherOpen] = useState(false);
   const [versionModalOpen, setVersionModalOpen] = useState(false);
+  const [legalModalOpen, setLegalModalOpen] = useState(false);
+  const [legalModalTab, setLegalModalTab] = useState<LegalTab>('accessibility');
 
   const searchInputRef = useRef<HTMLInputElement>(null);
   const launcherButtonRef = useRef<HTMLButtonElement>(null);
@@ -114,8 +125,20 @@ export function App() {
     setHostFilter('all');
   }
 
+  function openLegalTab(tab: LegalTab) {
+    setLegalModalTab(tab);
+    setLegalModalOpen(true);
+  }
+
   return (
     <div className="flex min-h-screen flex-col">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:right-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-[#1a73e8] focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        דלג לתוכן הראשי
+      </a>
+
       <TopBar
         search={search}
         onSearchChange={setSearch}
@@ -128,6 +151,7 @@ export function App() {
         onToggleLauncher={() => setLauncherOpen((open) => !open)}
         launcherButtonRef={launcherButtonRef}
         onOpenVersionModal={() => setVersionModalOpen(true)}
+        onOpenAccessibility={() => openLegalTab('accessibility')}
       />
 
       <QuickLauncherPopover
@@ -138,7 +162,11 @@ export function App() {
         favoriteSet={favoriteSet}
       />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+      <main
+        id="main-content"
+        tabIndex={-1}
+        className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 focus:outline-none sm:px-6"
+      >
         {status === 'loading' && <LoadingSkeleton />}
 
         {status === 'error' && (
@@ -176,6 +204,10 @@ export function App() {
               onSortChange={setSortBy}
             />
 
+            <p className="sr-only" role="status" aria-live="polite">
+              מוצגות {visibleApps.length} אפליקציות מתוך {apps.length}
+            </p>
+
             {visibleApps.length === 0 ? (
               <EmptyState
                 hostFilter={hostFilter}
@@ -203,8 +235,8 @@ export function App() {
       </main>
 
       <footer className="border-t border-[#e0e3e7]/80 dark:border-[#2e3033] py-4 text-xs text-[#5f6368] dark:text-[#9aa0a6]">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2 px-4 sm:px-6">
-          <div className="flex items-center gap-2">
+        <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 sm:px-6 md:flex-row md:items-center md:justify-between">
+          <div className="flex flex-wrap items-center gap-2">
             <span>AlphaKate Apps Hub</span>
             <span>·</span>
             <button
@@ -215,7 +247,44 @@ export function App() {
             >
               {formatHubVersion()}
             </button>
+            <span>·</span>
+            <span dir="ltr">© 2026 AlphaKate · MIT</span>
           </div>
+
+          <nav aria-label="קישורי נגישות, פרטיות ומשפטי" className="flex flex-wrap items-center gap-3">
+            <button
+              type="button"
+              onClick={() => openLegalTab('accessibility')}
+              className="font-medium hover:text-[#0b57d0] dark:hover:text-[#a8c7fa] hover:underline"
+            >
+              הצהרת נגישות
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => openLegalTab('privacy')}
+              className="font-medium hover:text-[#0b57d0] dark:hover:text-[#a8c7fa] hover:underline"
+            >
+              פרטיות
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => openLegalTab('security')}
+              className="font-medium hover:text-[#0b57d0] dark:hover:text-[#a8c7fa] hover:underline"
+            >
+              אבטחה
+            </button>
+            <span aria-hidden="true">·</span>
+            <button
+              type="button"
+              onClick={() => openLegalTab('opensource')}
+              className="font-medium hover:text-[#0b57d0] dark:hover:text-[#a8c7fa] hover:underline"
+            >
+              קוד פתוח ותנאי שימוש
+            </button>
+          </nav>
+
           {catalog && (
             <div className="flex items-center gap-2">
               <span>{apps.length} אפליקציות בקטלוג</span>
@@ -237,6 +306,19 @@ export function App() {
         catalogUpdatedAt={catalog?.updatedAt}
         appsCount={apps.length}
         hostsCount={hosts.length}
+      />
+
+      <LegalComplianceModal
+        open={legalModalOpen}
+        initialTab={legalModalTab}
+        onClose={() => setLegalModalOpen(false)}
+        fontScale={prefs.fontScale}
+        onFontScaleChange={setFontScale}
+        highContrast={prefs.highContrast}
+        onToggleHighContrast={toggleHighContrast}
+        reducedMotion={prefs.reducedMotion}
+        onToggleReducedMotion={toggleReducedMotion}
+        onResetLocalData={resetAllPreferences}
       />
     </div>
   );

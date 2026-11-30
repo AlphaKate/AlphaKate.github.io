@@ -1,4 +1,4 @@
-export const HUB_VERSION = '1.0.2';
+export const HUB_VERSION = '1.1.0';
 export const HUB_RELEASE_DATE = '2026-12-01';
 export const SEMVER_REGEX = /^\d+\.\d+\.\d+$/;
 
@@ -9,6 +9,15 @@ export interface ReleaseNote {
 }
 
 export const HUB_RELEASES: ReleaseNote[] = [
+  {
+    version: '1.1.0',
+    date: '2026-12-01',
+    highlights: [
+      'הוספת הצהרת נגישות לפי ת"י 5568 / WCAG 2.1 AA, קישור דילוג לתוכן ופקדי התאמת נגישות מובנים (הגדלת גופן, ניגודיות גבוהה והפחתת אנימציות).',
+      'הוספת מדיניות פרטיות מפורטת, מדיניות אבטחה והקשחת CSP, וכפתור איפוס העדפות מקומיות בלחיצה אחת.',
+      'הוספת רישיון MIT, הצהרת קוד פתוח עם ייחוס מלא לחבילות, הגבלת אחריות ("AS IS") והבהרת סימני מסחר, כולל מסמכי LICENSE, PRIVACY.md, SECURITY.md ו-ACCESSIBILITY.md.',
+    ],
+  },
   {
     version: '1.0.2',
     date: '2026-12-01',

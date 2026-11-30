@@ -1,4 +1,4 @@
-import type { SortOption, ThemeMode, ViewMode } from '../types/catalog';
+import type { FontScale, SortOption, ThemeMode, ViewMode } from '../types/catalog';
 
 export const STORAGE_KEY = 'alphakate_apps_hub_prefs_v1';
 
@@ -7,6 +7,9 @@ export interface UserPreferences {
   theme: ThemeMode;
   favoriteIds: string[];
   sortBy: SortOption;
+  fontScale: FontScale;
+  highContrast: boolean;
+  reducedMotion: boolean;
 }
 
 export const DEFAULT_PREFERENCES: UserPreferences = {
@@ -14,11 +17,15 @@ export const DEFAULT_PREFERENCES: UserPreferences = {
   theme: 'light',
   favoriteIds: [],
   sortBy: 'default',
+  fontScale: 'normal',
+  highContrast: false,
+  reducedMotion: false,
 };
 
 const VALID_VIEW_MODES: ReadonlySet<string> = new Set(['grid', 'list']);
 const VALID_THEMES: ReadonlySet<string> = new Set(['light', 'dark']);
 const VALID_SORTS: ReadonlySet<string> = new Set(['default', 'name', 'updated', 'host']);
+const VALID_FONT_SCALES: ReadonlySet<string> = new Set(['normal', 'large', 'xlarge']);
 
 function getDefaultStorage(): Storage | undefined {
   if (typeof window === 'undefined') return undefined;
@@ -57,6 +64,21 @@ export function loadPreferences(storage?: Pick<Storage, 'getItem'>): UserPrefere
         ? (parsed.sortBy as SortOption)
         : DEFAULT_PREFERENCES.sortBy;
 
+    const fontScale: FontScale =
+      typeof parsed.fontScale === 'string' && VALID_FONT_SCALES.has(parsed.fontScale)
+        ? (parsed.fontScale as FontScale)
+        : DEFAULT_PREFERENCES.fontScale;
+
+    const highContrast =
+      typeof parsed.highContrast === 'boolean'
+        ? parsed.highContrast
+        : DEFAULT_PREFERENCES.highContrast;
+
+    const reducedMotion =
+      typeof parsed.reducedMotion === 'boolean'
+        ? parsed.reducedMotion
+        : DEFAULT_PREFERENCES.reducedMotion;
+
     const favoriteIds = Array.isArray(parsed.favoriteIds)
       ? Array.from(
           new Set(
@@ -67,7 +89,15 @@ export function loadPreferences(storage?: Pick<Storage, 'getItem'>): UserPrefere
         )
       : [];
 
-    return { viewMode, theme, favoriteIds, sortBy };
+    return {
+      viewMode,
+      theme,
+      favoriteIds,
+      sortBy,
+      fontScale,
+      highContrast,
+      reducedMotion,
+    };
   } catch {
     return { ...DEFAULT_PREFERENCES, favoriteIds: [] };
   }
@@ -84,5 +114,16 @@ export function savePreferences(
     target.setItem(STORAGE_KEY, JSON.stringify(prefs));
   } catch {
     // Ignore storage write errors (e.g. private browsing / quota exceeded)
+  }
+}
+
+export function clearPreferences(storage?: Pick<Storage, 'removeItem'>): void {
+  const target = storage ?? getDefaultStorage();
+  if (!target) return;
+
+  try {
+    target.removeItem(STORAGE_KEY);
+  } catch {
+    // Ignore storage delete errors (e.g. private browsing)
   }
 }
