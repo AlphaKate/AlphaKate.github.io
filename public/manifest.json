@@ -1,0 +1,33 @@
+{
+  "short_name": "Apps Hub",
+  "name": "AlphaKate Apps Hub",
+  "description": "דף נחיתה מרכזי לאפליקציות AlphaKate בפורמט תצוגות Google",
+  "icons": [
+    {
+      "src": "./favicon.svg",
+      "type": "image/svg+xml",
+      "sizes": "any",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-192.png",
+      "type": "image/png",
+      "sizes": "192x192",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "type": "image/png",
+      "sizes": "512x512",
+      "purpose": "any maskable"
+    }
+  ],
+  "start_url": "./",
+  "scope": "./",
+  "background_color": "#f8fafd",
+  "theme_color": "#1a73e8",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "he"
+}

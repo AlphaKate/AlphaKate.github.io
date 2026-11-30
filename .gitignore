@@ -1,0 +1,8 @@
+# Dependencies & build
+node_modules/
+dist/
+*.local
+
+# OS & editor files
+.DS_Store
+Thumbs.db
