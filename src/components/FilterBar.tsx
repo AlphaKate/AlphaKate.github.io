@@ -111,7 +111,7 @@ export function FilterBar({
           <option value="default">סדר הקטלוג</option>
           <option value="name">שם (א&apos;-ת&apos;)</option>
           <option value="updated">עודכן לאחרונה</option>
-          <option value="host">שרת מארח</option>
+          <option value="host">שרת הפעלה</option>
         </select>
       </div>
     </div>

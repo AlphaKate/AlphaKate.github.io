@@ -85,8 +85,8 @@ export function AppGridView({
                 {app.subtitle}
               </p>
 
-              {/* Metadata Pills: Version (LTR) + Host Badge */}
-              <div className="mt-4 flex flex-wrap items-center gap-2">
+              {/* Metadata: Version (LTR) + Launch Server */}
+              <div className="mt-4 flex flex-wrap items-center gap-3">
                 <span
                   dir="ltr"
                   title="גרסת האפליקציה"
@@ -95,7 +95,7 @@ export function AppGridView({
                   {app.version}
                 </span>
 
-                {host && <HostBadge host={host} url={app.url} launchable={launchable} />}
+                {host && <HostBadge host={host} showPrefix />}
               </div>
             </div>
 

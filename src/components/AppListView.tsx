@@ -24,7 +24,7 @@ export function AppListView({
       <div className="hidden md:grid md:grid-cols-12 md:items-center md:gap-4 border-b border-[#e0e3e7] dark:border-[#3c4043] bg-[#f8fafd] dark:bg-[#1a1b1d] px-5 py-3 text-xs font-semibold text-[#5f6368] dark:text-[#9aa0a6]">
         <div className="col-span-4">שם אפליקציה</div>
         <div className="col-span-2">גרסה</div>
-        <div className="col-span-2">שרת מארח</div>
+        <div className="col-span-2">שרת הפעלה</div>
         <div className="col-span-2">קטגוריה ועדכון</div>
         <div className="col-span-2 text-left">פעולות</div>
       </div>
@@ -83,7 +83,7 @@ export function AppListView({
               </div>
 
               <div className="md:col-span-2">
-                {host && <HostBadge host={host} url={app.url} launchable={launchable} />}
+                {host && <HostBadge host={host} showPrefix prefixMobileOnly />}
               </div>
 
               <div className="flex items-center gap-2 text-xs text-[#5f6368] dark:text-[#9aa0a6] md:col-span-2 md:flex-col md:items-start md:gap-0.5">
