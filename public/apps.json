@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "updatedAt": "2026-11-30",
+  "hosts": [
+    {
+      "id": "github-pages",
+      "label": "GitHub Pages",
+      "color": "#1a73e8",
+      "description": "אפליקציות המתארחות ב-GitHub Pages תחת AlphaKate"
+    },
+    {
+      "id": "external",
+      "label": "שרת חיצוני",
+      "color": "#188038",
+      "description": "אפליקציות שיתווספו בשלב הבא משרתים חיצוניים"
+    }
+  ],
+  "apps": [
+    {
+      "id": "doc-scanner",
+      "name": "DocScanner Web",
+      "subtitle": "סורק מסמכים פרטי מהמצלמה והגלריה עם ייצוא PDF רב-עמודי",
+      "url": "https://alphakate.github.io/DocScannerWeb/",
+      "repoUrl": "https://github.com/AlphaKate/DocScannerWeb",
+      "hostId": "github-pages",
+      "version": "1.6.0",
+      "status": "active",
+      "category": "כלים",
+      "icon": "scan-text",
+      "accentColor": "#1a73e8",
+      "updatedAt": "2026-11-23"
+    },
+    {
+      "id": "mom-70-party",
+      "name": "Mom v7.0",
+      "subtitle": "אפליקציית מסיבה משפחתית מרובת-משתתפים לחגיגת יום הולדת 70 לאמא",
+      "url": "https://alphakate.github.io/Mom70PartyApp/",
+      "repoUrl": "https://github.com/AlphaKate/Mom70PartyApp",
+      "hostId": "github-pages",
+      "version": "001.003.000",
+      "status": "active",
+      "category": "משפחה ואירועים",
+      "icon": "cake",
+      "accentColor": "#e91e63",
+      "updatedAt": "2026-11-25"
+    },
+    {
+      "id": "daily-process",
+      "name": "יומי & התפתחות",
+      "subtitle": "תכנון יום, יעדי התפתחות אישית, סקירת בוקר וסנכרון Google",
+      "url": "https://alphakate.github.io/daily-process/",
+      "repoUrl": "https://github.com/AlphaKate/daily-process",
+      "hostId": "github-pages",
+      "version": "v1.7.1",
+      "status": "active",
+      "category": "פרודוקטיביות",
+      "icon": "check-circle-2",
+      "accentColor": "#188038",
+      "updatedAt": "2026-11-30"
+    },
+    {
+      "id": "playlist-studio",
+      "name": "Playlist Studio",
+      "subtitle": "בניית פלייליסטים חכמה עם AI וייצוא ישיר לחשבון Spotify",
+      "url": "https://alphakate.github.io/playlist-studio/",
+      "repoUrl": "https://github.com/AlphaKate/playlist-studio",
+      "hostId": "github-pages",
+      "version": "v1.8.0",
+      "status": "active",
+      "category": "מוזיקה ומדיה",
+      "icon": "music",
+      "accentColor": "#e37400",
+      "updatedAt": "2026-11-29"
+    }
+  ]
+}
