@@ -86,7 +86,7 @@ export function QuickLauncherPopover({
                   href={app.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  onClick={onClose}
+                  onClick={() => window.setTimeout(onClose, 0)}
                   className="group relative flex flex-col items-center rounded-2xl p-2.5 text-center transition-colors hover:bg-[#edf2fa] dark:hover:bg-[#282a2c]"
                 >
                   {isFavorite && (

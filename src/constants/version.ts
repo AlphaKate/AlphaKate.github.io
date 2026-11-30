@@ -1,5 +1,5 @@
-export const HUB_VERSION = '1.0.0';
-export const HUB_RELEASE_DATE = '2026-11-30';
+export const HUB_VERSION = '1.0.1';
+export const HUB_RELEASE_DATE = '2026-12-01';
 export const SEMVER_REGEX = /^\d+\.\d+\.\d+$/;
 
 export interface ReleaseNote {
@@ -9,6 +9,15 @@ export interface ReleaseNote {
 }
 
 export const HUB_RELEASES: ReleaseNote[] = [
+  {
+    version: '1.0.1',
+    date: '2026-12-01',
+    highlights: [
+      'הפיכת תגית השרת המארח (GitHub Pages / שרת חיצוני) לכפתור קישור לחיץ בתצוגת רשת ורשימה.',
+      'הוספת תווית ברורה לכפתור קישור המאגר ב-GitHub לצד כפתור הפתיחה.',
+      'שיפור אמינות פתיחת הקישורים מתפריט 9 הנקודות.',
+    ],
+  },
   {
     version: '1.0.0',
     date: '2026-11-30',

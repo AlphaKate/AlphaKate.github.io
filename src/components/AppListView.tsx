@@ -3,6 +3,7 @@ import type { AppEntry, HostConfig } from '../types/catalog';
 import { getLaunchButtonLabel, getStatusBadge } from '../utils/appPresentation';
 import { canLaunchApp } from '../utils/catalogQuery';
 import { AppIcon } from './AppIcon';
+import { HostBadge } from './HostBadge';
 
 interface AppListViewProps {
   apps: AppEntry[];
@@ -82,16 +83,7 @@ export function AppListView({
               </div>
 
               <div className="md:col-span-2">
-                {host && (
-                  <span className="inline-flex items-center gap-1.5 rounded-md border border-[#e0e3e7] dark:border-[#3c4043] bg-[#f8fafd] dark:bg-[#131314] px-2.5 py-0.5 text-xs text-[#444746] dark:text-[#c4c7c5]">
-                    <span
-                      className="h-1.5 w-1.5 rounded-full"
-                      style={{ backgroundColor: host.color }}
-                      aria-hidden="true"
-                    />
-                    <span>{host.label}</span>
-                  </span>
-                )}
+                {host && <HostBadge host={host} url={app.url} launchable={launchable} />}
               </div>
 
               <div className="flex items-center gap-2 text-xs text-[#5f6368] dark:text-[#9aa0a6] md:col-span-2 md:flex-col md:items-start md:gap-0.5">
@@ -125,9 +117,12 @@ export function AppListView({
                     rel="noopener noreferrer"
                     aria-label={`קוד מקור ב-GitHub עבור ${app.name}`}
                     title="צפייה בקוד ב-GitHub"
-                    className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[#5f6368] hover:bg-black/5 hover:text-[#1f1f1f] dark:text-[#9aa0a6] dark:hover:bg-white/10 dark:hover:text-[#e3e3e3] transition-colors"
+                    className="inline-flex items-center gap-1 rounded-full border border-[#e0e3e7] dark:border-[#3c4043] px-2.5 py-1 text-xs font-medium text-[#444746] hover:border-[#1a73e8] hover:text-[#0b57d0] dark:text-[#c4c7c5] dark:hover:border-[#8ab4f8] dark:hover:text-[#a8c7fa] transition-colors"
                   >
-                    <Code2 className="h-4 w-4" />
+                    <Code2 className="h-3.5 w-3.5" aria-hidden="true" />
+                    <span dir="ltr" className="hidden xl:inline">
+                      GitHub
+                    </span>
                   </a>
                 )}
 
