@@ -1,4 +1,4 @@
-export const HUB_VERSION = '1.1.0';
+export const HUB_VERSION = '1.2.0';
 export const HUB_RELEASE_DATE = '2026-12-01';
 export const SEMVER_REGEX = /^\d+\.\d+\.\d+$/;
 
@@ -9,6 +9,13 @@ export interface ReleaseNote {
 }
 
 export const HUB_RELEASES: ReleaseNote[] = [
+  {
+    version: '1.2.0',
+    date: '2026-12-01',
+    highlights: [
+      'הוספת כפתור להעתקת קישור האפליקציה ללוח בכל אפליקציה (בתצוגת רשת ורשימה), כולל חיווי "הועתק" ותמיכה בקורא מסך.',
+    ],
+  },
   {
     version: '1.1.0',
     date: '2026-12-01',

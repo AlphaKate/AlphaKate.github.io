@@ -3,6 +3,7 @@ import type { AppEntry, HostConfig } from '../types/catalog';
 import { getLaunchButtonLabel, getStatusBadge } from '../utils/appPresentation';
 import { canLaunchApp } from '../utils/catalogQuery';
 import { AppIcon } from './AppIcon';
+import { CopyLinkButton } from './CopyLinkButton';
 import { HostBadge } from './HostBadge';
 
 interface AppGridViewProps {
@@ -110,6 +111,8 @@ export function AppGridView({
               </span>
 
               <div className="flex items-center gap-1.5">
+                {launchable && app.url && <CopyLinkButton url={app.url} appName={app.name} />}
+
                 {app.repoUrl && (
                   <a
                     href={app.repoUrl}

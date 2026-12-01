@@ -3,6 +3,7 @@ import type { AppEntry, HostConfig } from '../types/catalog';
 import { getLaunchButtonLabel, getStatusBadge } from '../utils/appPresentation';
 import { canLaunchApp } from '../utils/catalogQuery';
 import { AppIcon } from './AppIcon';
+import { CopyLinkButton } from './CopyLinkButton';
 import { HostBadge } from './HostBadge';
 
 interface AppListViewProps {
@@ -22,11 +23,11 @@ export function AppListView({
     <div className="overflow-hidden rounded-2xl border border-[#e0e3e7] dark:border-[#3c4043] bg-white dark:bg-[#1e1f20]">
       {/* Google Drive Style Header Row (Desktop) */}
       <div className="hidden md:grid md:grid-cols-12 md:items-center md:gap-4 border-b border-[#e0e3e7] dark:border-[#3c4043] bg-[#f8fafd] dark:bg-[#1a1b1d] px-5 py-3 text-xs font-semibold text-[#5f6368] dark:text-[#9aa0a6]">
-        <div className="col-span-4">שם אפליקציה</div>
+        <div className="col-span-3">שם אפליקציה</div>
         <div className="col-span-2">גרסה</div>
         <div className="col-span-2">שרת הפעלה</div>
         <div className="col-span-2">קטגוריה ועדכון</div>
-        <div className="col-span-2 text-left">פעולות</div>
+        <div className="col-span-3 text-left">פעולות</div>
       </div>
 
       <ul className="divide-y divide-[#f0f4f9] dark:divide-[#2e3033]">
@@ -43,7 +44,7 @@ export function AppListView({
               className="grid grid-cols-1 gap-3 px-4 py-3.5 transition-colors hover:bg-[#f0f4f9]/70 dark:hover:bg-[#282a2c]/70 md:grid-cols-12 md:items-center md:gap-4 md:px-5"
             >
               {/* Name + Icon + Subtitle */}
-              <div className="flex items-center gap-3.5 md:col-span-4 min-w-0">
+              <div className="flex items-center gap-3.5 md:col-span-3 min-w-0">
                 <div
                   className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl"
                   style={{
@@ -94,7 +95,7 @@ export function AppListView({
               </div>
 
               {/* Actions */}
-              <div className="flex items-center justify-end gap-1.5 md:col-span-2">
+              <div className="flex flex-wrap items-center justify-end gap-1.5 md:col-span-3">
                 <button
                   type="button"
                   onClick={() => onToggleFavorite(app.id)}
@@ -109,6 +110,8 @@ export function AppListView({
                     }`}
                   />
                 </button>
+
+                {launchable && app.url && <CopyLinkButton url={app.url} appName={app.name} />}
 
                 {app.repoUrl && (
                   <a
