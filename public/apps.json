@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-11-30",
+  "updatedAt": "2026-12-18",
   "hosts": [
     {
       "id": "github-pages",
@@ -71,6 +71,20 @@
       "icon": "music",
       "accentColor": "#e37400",
       "updatedAt": "2026-11-29"
+    },
+    {
+      "id": "outfit-stylist",
+      "name": "סטייליסט אישי",
+      "subtitle": "התאמת לוקים לפי מידות, מבנה גוף, עונה, הארון שלך ואתרי קניות מועדפים",
+      "url": "https://alphakate.github.io/outfit-stylist/",
+      "repoUrl": "https://github.com/AlphaKate/outfit-stylist",
+      "hostId": "github-pages",
+      "version": "v1.0.0",
+      "status": "active",
+      "category": "אופנה וסטיילינג",
+      "icon": "shirt",
+      "accentColor": "#9334e6",
+      "updatedAt": "2026-12-18"
     }
   ]
 }

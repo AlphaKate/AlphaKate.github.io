@@ -7,7 +7,7 @@ const ROOT_DIR = path.resolve(import.meta.dirname, '..');
 const CATALOG_PATH = path.join(ROOT_DIR, 'public/apps.json');
 
 describe('public/apps.json catalog and validator', () => {
-  it('validates the live public/apps.json file with all 4 initial GitHub Pages apps', () => {
+  it('validates the live public/apps.json file with all 5 GitHub Pages apps', () => {
     const raw = JSON.parse(fs.readFileSync(CATALOG_PATH, 'utf8'));
     const result = validateCatalog(raw);
 
@@ -17,13 +17,15 @@ describe('public/apps.json catalog and validator', () => {
     expect(result.data.schemaVersion).toBe(1);
     expect(result.data.hosts.map((h) => h.id)).toContain('github-pages');
     expect(result.data.hosts.map((h) => h.id)).toContain('external');
-    expect(result.data.apps.length).toBe(4);
+    expect(result.data.apps.length).toBe(5);
 
     const byId = new Map(result.data.apps.map((a) => [a.id, a]));
     expect(byId.get('doc-scanner')?.version).toBe('1.6.0');
     expect(byId.get('mom-70-party')?.version).toBe('001.003.000');
     expect(byId.get('daily-process')?.version).toBe('v1.7.1');
     expect(byId.get('playlist-studio')?.version).toBe('v1.8.0');
+    expect(byId.get('outfit-stylist')?.version).toBe('v1.0.0');
+    expect(byId.get('outfit-stylist')?.url).toBe('https://alphakate.github.io/outfit-stylist/');
   });
 
   it('rejects unsafe URL schemes like javascript: and data:', () => {

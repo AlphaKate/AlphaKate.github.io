@@ -1,5 +1,5 @@
-export const HUB_VERSION = '1.2.0';
-export const HUB_RELEASE_DATE = '2026-12-01';
+export const HUB_VERSION = '1.3.0';
+export const HUB_RELEASE_DATE = '2026-12-18';
 export const SEMVER_REGEX = /^\d+\.\d+\.\d+$/;
 
 export interface ReleaseNote {
@@ -9,6 +9,13 @@ export interface ReleaseNote {
 }
 
 export const HUB_RELEASES: ReleaseNote[] = [
+  {
+    version: '1.3.0',
+    date: '2026-12-18',
+    highlights: [
+      'הוספת אפליקציית "סטייליסט אישי" (outfit-stylist) לקטלוג האפליקציות ב-GitHub Pages, כולל אייקון ייעודי.',
+    ],
+  },
   {
     version: '1.2.0',
     date: '2026-12-01',
