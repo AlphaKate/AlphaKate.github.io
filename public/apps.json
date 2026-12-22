@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "updatedAt": "2026-12-18",
+  "updatedAt": "2026-12-22",
   "hosts": [
     {
       "id": "github-pages",
@@ -85,6 +85,20 @@
       "icon": "shirt",
       "accentColor": "#9334e6",
       "updatedAt": "2026-12-18"
+    },
+    {
+      "id": "local-vlm-pipeline",
+      "name": "Local VLM Studio",
+      "subtitle": "ניתוח וידאו ותמונות מקומי עם VLM — יצירת סיפורים, אנליטיקה ויזואלית ומעקב רכבים",
+      "url": "https://alphakate.github.io/local-vlm-pipeline/",
+      "repoUrl": "https://github.com/AlphaKate/local-vlm-pipeline",
+      "hostId": "github-pages",
+      "version": "v1.3.0",
+      "status": "active",
+      "category": "AI וניתוח וידאו",
+      "icon": "eye",
+      "accentColor": "#00897b",
+      "updatedAt": "2026-12-22"
     }
   ]
 }

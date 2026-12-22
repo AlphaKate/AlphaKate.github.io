@@ -1,6 +1,7 @@
 import {
   Cake,
   CheckCircle2,
+  Eye,
   Folder,
   Globe,
   LayoutGrid,
@@ -18,6 +19,7 @@ const ICON_MAP: Record<string, LucideIcon> = {
   'scan-text': ScanText,
   cake: Cake,
   'check-circle-2': CheckCircle2,
+  eye: Eye,
   music: Music,
   megaphone: Megaphone,
   globe: Globe,
